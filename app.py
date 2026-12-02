@@ -21,6 +21,12 @@ app.config["SESSION_COOKIE_SECURE"] = bool(
 )
 
 
+@app.errorhandler(MySQLError)
+def handle_database_error(error):
+    app.logger.exception("A database operation failed.")
+    return render_template("database_error.html"), 503
+
+
 def smtp_is_configured():
     return all(os.environ.get(name) for name in (
         "SMTP_HOST",
@@ -173,7 +179,9 @@ def forgot_password():
                 return render_template("forgot_password.html", step="send", email=email)
             if not smtp_is_configured():
                 flash(
-                    "Password reset email is not configured. Set the SMTP settings to send a reset code.",
+                    "Password reset email is not configured. Add SMTP_HOST, "
+                    "SMTP_USERNAME, SMTP_PASSWORD, and SMTP_FROM to the Production "
+                    "environment, then redeploy. SMTP_PORT is optional and defaults to 587.",
                     "error"
                 )
                 return render_template("forgot_password.html", step="send", email=email)

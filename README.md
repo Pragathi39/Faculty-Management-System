@@ -92,17 +92,36 @@ records online, export and import them into the hosted database separately.
 
 ## Password reset email (optional)
 
-Set these additional Vercel environment variables to send HOD reset codes:
+Gmail SMTP can be used without a paid email provider, subject to Google's sending
+limits. Enable 2-Step Verification on the sending Google account and create an
+App Password in its Google Account security settings. Use that App Password,
+not the account's normal password.
+
+Add these variables to the Vercel project for the Production environment:
 
 - `SMTP_HOST` (Gmail: `smtp.gmail.com`)
-- `SMTP_PORT` (Gmail: `587`)
+- `SMTP_PORT` (optional; Gmail uses `587` by default)
 - `SMTP_USERNAME`
-- `SMTP_PASSWORD`
+- `SMTP_PASSWORD` (the Google App Password)
 - `SMTP_FROM`
 
-For Gmail, use a Google App Password with 2-Step Verification enabled, not your
-normal Gmail password. Never commit SMTP credentials. Reset codes expire after
-10 minutes.
+Use the sending Gmail address for both `SMTP_USERNAME` and `SMTP_FROM`. Never
+commit SMTP credentials or share them in chat. Redeploy after adding or changing
+these variables. Reset codes expire after 10 minutes.
+
+## Public access
+
+Visitors use the Production domain shown in the project's **Settings → Domains**;
+they do not need a Vercel account to open the app. The app's own login is separate.
+If visitors see a Vercel sign-in page instead, check **Settings → Deployment
+Protection** and ensure Production is not protected by Vercel Authentication.
+
+## Updating the deployment
+
+After changing code, push the changes to the connected `main` branch. Vercel
+builds and deploys that commit automatically. Check the latest entry under
+**Deployments**, then open the Production domain to test it. If a function fails,
+use the project's **Logs** page to inspect the runtime error.
 
 ## GitHub Actions
 
