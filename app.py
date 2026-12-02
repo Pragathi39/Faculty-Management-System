@@ -378,17 +378,17 @@ def faculty():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         department = request.form.get("department", "").strip()
-        email = request.form.get("email", "").strip()
+        phone = request.form.get("phone", "").strip()
         designation = request.form.get("designation", "").strip()
         username = request.form.get("username", "").strip()
         password = "faculty123"
-        if all([name, department, email, designation, username]):
+        if all([name, department, phone, designation, username]):
             try:
                 cursor.execute(
                     """INSERT INTO faculty
-                    (name,department,email,designation,owner_hod_id)
+                    (name,department,phone,designation,owner_hod_id)
                     VALUES(%s,%s,%s,%s,%s)""",
-                    (name, department, email, designation, session.get("user_id")),
+                    (name, department, phone, designation, session.get("user_id")),
                 )
                 faculty_id = cursor.lastrowid
                 cursor.execute("INSERT INTO users(username,password_hash,role,faculty_id) VALUES(%s,%s,%s,%s)",

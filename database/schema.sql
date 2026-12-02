@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS faculty (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(120) NOT NULL,
     department VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(20) NULL,
     designation VARCHAR(100) NOT NULL,
     owner_hod_id INT NULL
 );

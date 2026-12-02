@@ -31,7 +31,7 @@ def init_db():
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(120) NOT NULL,
         department VARCHAR(100) NOT NULL,
-        email VARCHAR(150) NOT NULL,
+        phone VARCHAR(20) NULL,
         designation VARCHAR(100) NOT NULL
     )
     """)
@@ -46,6 +46,13 @@ def init_db():
         FOREIGN KEY (faculty_id) REFERENCES faculty(id) ON DELETE SET NULL
     )
     """)
+    cursor.execute("SHOW COLUMNS FROM faculty LIKE 'phone'")
+    if cursor.fetchone() is None:
+        cursor.execute("ALTER TABLE faculty ADD COLUMN phone VARCHAR(20) NULL")
+    cursor.execute("SHOW COLUMNS FROM faculty LIKE 'email'")
+    if cursor.fetchone() is not None:
+        cursor.execute("ALTER TABLE faculty DROP COLUMN email")
+
     cursor.execute("SHOW COLUMNS FROM faculty LIKE 'owner_hod_id'")
     if cursor.fetchone() is None:
         cursor.execute("ALTER TABLE faculty ADD COLUMN owner_hod_id INT NULL")

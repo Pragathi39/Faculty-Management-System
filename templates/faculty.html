@@ -7,7 +7,7 @@
 <form method="POST" class="form-grid">
   <div><label>Full Name</label><input name="name" required></div>
   <div><label>Department</label><input name="department" value="Computer Science" required></div>
-  <div><label>Email</label><input type="email" name="email" required></div>
+  <div><label>Phone No</label><input type="tel" name="phone" placeholder="Enter phone number" maxlength="20" required></div>
   <div><label>Designation</label><input name="designation" placeholder="Assistant Professor" required></div>
   <div><label>Username</label><input name="username" required></div>
   <div>
@@ -20,11 +20,11 @@
 </details>
 <details class="panel timetable-option">
 <summary>Faculty List</summary>
-<div class="table-wrap"><table><thead><tr><th>Name</th><th>Department</th><th>Email</th><th>Designation</th><th>Username</th><th>Action</th></tr></thead>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Department</th><th>Phone No</th><th>Designation</th><th>Username</th><th>Action</th></tr></thead>
 <tbody>
 {% for f in faculty %}
 <tr>
-  <td>{{ f.name }}</td><td>{{ f.department }}</td><td>{{ f.email }}</td>
+  <td>{{ f.name }}</td><td>{{ f.department }}</td><td>{{ f.phone or '-' }}</td>
   <td>{{ f.designation }}</td><td>{{ f.username or '-' }}</td>
   <td>
     <form method="POST" action="{{ url_for('delete_faculty', faculty_id=f.id) }}"
